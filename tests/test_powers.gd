@@ -20,14 +20,14 @@ func _process(_d: float) -> bool:
 		main._spawn_enemy("necro", 0)
 		for n in get_nodes_in_group("enemies"):
 			if n.tipo == "necro":
-				print("DEBUG necro trovo:", n.get_index())
+				print("DEBUG necro found:", n.get_index())
 		main._spawn_enemy("behemoth", 0)
 		main._spawn_enemy("base", 0)
 	if frames == 60:
 		main._on_power(0)
 		var ecount := get_nodes_in_group("enemies").size()
 		var dead := ecount < 4
-		print("meteora: nemici rimasti=", ecount, " -> ", "METEORA OK" if dead else "METEORA FAIL")
+		print("meteor: enemies left=", ecount, " -> ", "METEOR OK" if dead else "METEOR FAIL")
 	if frames == 70:
 		main._on_power(1)
 		print("blizzard: freeze_t=", main.freeze_t, " -> ", "BLIZZARD OK" if main.freeze_t > 3.5 else "BLIZZARD FAIL")

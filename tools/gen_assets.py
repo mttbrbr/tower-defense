@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Asset v2: pixel-art 16x16 con animazioni, boss dettagliati, lava a 2 frame."""
+"""Assets v2: 16x16 pixel art with animations, detailed bosses, 2-frame lava."""
 import os, random, math
 from PIL import Image
 
@@ -27,7 +27,7 @@ def circ(im, cx, cy, r, c):
                 px(im, i, j, c)
 
 def shade_bottom(im, cy, dark):
-    """scurendo i pixel del corpo sotto la meta' crea volume"""
+    """darkening the body pixels below the middle creates volume"""
     src = im.copy()
     for y in range(16):
         for x in range(16):
@@ -131,7 +131,7 @@ for b, s in BIOMES.items():
             px(im, (y * 3) % 14, y, C(s["edge"]))
         px(im, 8, 8, C(s["lava2"]))
     save(im, f"tiles/{b}_path.png")
-    if b == "etna":  # frame 2 del bagliore
+    if b == "etna":  # frame 2 of the glow
         im2 = im.copy()
         rect(im2, 0, 0, 16, 16, (0, 0, 0, 0))
         im2 = im.copy()
@@ -141,7 +141,7 @@ for b, s in BIOMES.items():
             px(im2, x + 1, y, C(s["edge"])[:3] + (200,))
         save(im2, "tiles/etna_path2.png")
 
-# ================================================================ TORRI (16x16, griglia coerente)
+# ================================================================ TOWERS (16x16, consistent grid)
 STONE = "4a4f5a"
 STONE_L = "5e6470"
 
@@ -149,37 +149,37 @@ def tower(kind, lvl):
     im = canvas()
     body = {"mg": ("3fbf6f", "1f6b3e", "8fe36b"), "sniper": ("8f7fff", "4a3a96", "c9bdff"),
             "mortar": ("ff9f43", "a05a14", "ffd0a0")}[kind]
-    # piedistallo in pietra comune a tutte
+    # stone pedestal shared by all
     rect(im, 3, 13, 10, 2, C(STONE))
     rect(im, 3, 13, 10, 1, C(STONE_L))
     if kind == "mg":
-        rect(im, 4, 6, 7, 7, C(body[0]))               # cassa tozza
+        rect(im, 4, 6, 7, 7, C(body[0]))               # stubby body
         rect(im, 4, 6, 7, 1, C(body[2]))
         rect(im, 4, 12, 7, 1, C(body[1]))
-        circ(im, 6, 9, 1, C(body[1]))                  # caricatore
-        rect(im, 11, 7, 5, 1, C("2b3342"))             # canne
+        circ(im, 6, 9, 1, C(body[1]))                  # magazine
+        rect(im, 11, 7, 5, 1, C("2b3342"))             # barrels
         rect(im, 11, 9, 5, 1, C("2b3342"))
         px(im, 15, 7, C("0c0f14")); px(im, 15, 9, C("0c0f14"))
     elif kind == "sniper":
-        rect(im, 6, 8, 4, 5, C(body[0]))               # corpo snello
+        rect(im, 6, 8, 4, 5, C(body[0]))               # slim body
         rect(im, 6, 8, 4, 1, C(body[2]))
         rect(im, 5, 13, 1, 1, C(body[1])); rect(im, 9, 13, 1, 1, C(body[1]))
-        rect(im, 7, 4, 3, 3, C("262e3c"))              # ottica
+        rect(im, 7, 4, 3, 3, C("262e3c"))              # scope
         rect(im, 7, 5, 1, 1, C("9fe3ff")); px(im, 9, 5, C("ffffff"))
-        rect(im, 10, 9, 6, 1, C("2b3342"))             # canna lunga
+        rect(im, 10, 9, 6, 1, C("2b3342"))             # long barrel
         rect(im, 14, 8, 2, 1, C("0c0f14"))
     else:
         rect(im, 3, 12, 1, 1, C("262e3c")); rect(im, 12, 12, 1, 1, C("262e3c"))
-        rect(im, 5, 10, 6, 3, C(body[1]))              # affusto
-        circ(im, 8, 7, 3, C(body[0]))                  # tubo
-        circ(im, 8, 6, 1, C("141820"))                 # bocca
+        rect(im, 5, 10, 6, 3, C(body[1]))              # gun carriage
+        circ(im, 8, 7, 3, C(body[0]))                  # tube
+        circ(im, 8, 6, 1, C("141820"))                 # muzzle / mouth
         px(im, 7, 5, C(body[2]))
-        px(im, 11, 11, C("ffd166"))                    # granata
+        px(im, 11, 11, C("ffd166"))                    # grenade
     if lvl >= 2:
         rect(im, 4, 14, 8, 1, C("ffd166")[:3] + (220,))
         px(im, 5, 7, C("ffe08a")) if kind != "mortar" else None
     if lvl >= 3:
-        circ(im, 8, 3, 1, C("9fe3ff"))                 # cristallo
+        circ(im, 8, 3, 1, C("9fe3ff"))                 # crystal
         px(im, 8, 2, C("ffffff"))
     outline(im)
     return im
@@ -188,27 +188,27 @@ for k in ("mg", "sniper", "mortar"):
     for l in (1, 2, 3):
         save(tower(k, l), f"towers/{k}{l}.png")
 
-# ================================================================ NEMICI (3 frame)
+# ================================================================ ENEMIES (3 frames)
 def body_enemy(pal, eyes, legs, bob, horn, big, hood=None):
     im = canvas()
     cy = 9 + bob
     r = 6 if big else 5
-    circ(im, 8, cy + 1, r, C(pal[1]))                 # ombra
+    circ(im, 8, cy + 1, r, C(pal[1]))                 # shadow
     circ(im, 8, cy, r, C(pal[0]))
-    circ(im, 7, cy - 1, max(r - 2, 1), C(pal[2]))     # luce
-    circ(im, 8, cy + 2, max(r - 1, 1), C(pal[1]))     # pancia scura
+    circ(im, 7, cy - 1, max(r - 2, 1), C(pal[2]))     # light
+    circ(im, 8, cy + 2, max(r - 1, 1), C(pal[1]))     # dark belly
     circ(im, 8, cy + 1, max(r - 2, 1), C(pal[0]))
     if hood:
         for x in range(8 - 5, 8 + 6):
             py = (3 if not big else 2) + bob + abs(x - 8) // 2
             rect(im, x, py, 1, 2, C(hood))
-        rect(im, 6, 6 + bob, 5, 3, C("1a1e26"))       # volto in ombra
+        rect(im, 6, 6 + bob, 5, 3, C("1a1e26"))       # face in shadow
         rect(im, 7, 7 + bob, 1, 1, C("6effa0")); rect(im, 9, 7 + bob, 1, 1, C("6effa0"))
     else:
         px(im, 6, cy, C("ffffff")); px(im, 10, cy, C("ffffff"))
         px(im, 6, cy + (1 if bob > 0 else 0), eyes)
         px(im, 10, cy + (1 if bob > 0 else 0), eyes)
-        rect(im, 7, cy + 3, 3, 1, C(pal[1]))          # bocca
+        rect(im, 7, cy + 3, 3, 1, C(pal[1]))          # muzzle / mouth
     for i in range(horn):
         px(im, 3 - i, cy - r + i, C(pal[2]))
         px(im, 12 + i, cy - r + i, C(pal[2]))
@@ -236,9 +236,9 @@ def armor_plates(im, f):
     rect(im, 4, 4 + (0, -1, 0)[f], 9, 2, C("dce6f2"))
     px(im, 8, 5 + (0, -1, 0)[f], C("5d7896"))
 frames("armored", ("8fa8c8", "5d7896", "c8d6e8"), horn=2, extras=(armor_plates,))
-# riscrivi armored con piastre (ignora il primo set base)
+# rewrite armored with plates (ignores the first base set)
 def boss_extras(im, f):
-    rect(im, 5, 2 + (0, -1, 0)[f], 6, 1, C("ffd166"))  # corona
+    rect(im, 5, 2 + (0, -1, 0)[f], 6, 1, C("ffd166"))  # crown
     for cx in (5, 8, 10):
         px(im, cx, 1 + (0, -1, 0)[f], C("ffe08a"))
 frames("boss", ("a259c9", "6d3591", "c98fe8"), horn=2, big=True, extras=(boss_extras,))
@@ -266,7 +266,7 @@ def swarm(f):
 for f in range(3):
     save(swarm(f), f"enemies/swarm_{f}.png")
 
-# ================================================================ ICONES
+# ================================================================ ICONS
 def icon(fn):
     im = canvas(); fn(im); outline(im); return im
 
@@ -306,7 +306,7 @@ save(icon(overclock), "icons/overclock.png")
 save(icon(portal), "icons/portal.png")
 save(icon(base_icon), "icons/portal_end.png")
 
-# ================================================================ VIGNETTA
+# ================================================================ VIGNETTE
 vig = Image.new("RGBA", (160, 90), (0, 0, 0, 0))
 for y in range(90):
     for x in range(160):

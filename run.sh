@@ -21,7 +21,7 @@ if [ -z "$GODOT" ]; then
 fi
 
 if [ -z "$GODOT" ]; then
-  echo "Errore: Godot 4.7 non trovato. Installalo o aggiungilo al PATH." >&2
+  echo "Error: Godot 4.7 not found. Install it or add it to your PATH." >&2
   exit 1
 fi
 
